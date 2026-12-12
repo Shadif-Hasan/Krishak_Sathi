@@ -1,0 +1,6 @@
+{
+  "name": "কৃষকসাথী (Krishok Sathi)",
+  "description": "বাংলাদেশ কৃষি তথ্য প্ল্যাটফর্ম — Weather forecasts, agricultural market prices, crop cultivation library, and farming advice for Bangladeshi farmers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

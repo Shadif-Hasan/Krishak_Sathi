@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>কৃষকসাথী (Krishok Sathi)</title>
+    <script>
+      (function () {
+        var routes = [
+          '/weather',
+          '/market-prices',
+          '/crops',
+          '/advice',
+          '/contact',
+          '/admin-login',
+          '/officer-login',
+          '/admin-dashboard',
+          '/officer-dashboard'
+        ];
+        var path = window.location.pathname.replace(/\/+$/, '');
+        var matchedRoute = '';
+        var basePath = '/';
+        for (var i = 0; i < routes.length; i++) {
+          var r = routes[i];
+          if (path === r || path.slice(-r.length) === r) {
+            matchedRoute = r;
+            basePath = path.slice(0, path.length - r.length) || '/';
+            if (basePath.slice(-1) !== '/') basePath += '/';
+            break;
+          }
+        }
+        if (matchedRoute) {
+          window.location.replace(
+            basePath + '#' + matchedRoute + window.location.search + window.location.hash
+          );
+        } else {
+          var isGhPages = /\.github\.io$/i.test(window.location.hostname);
+          var segments = path.split('/').filter(Boolean);
+          var fallbackRoot = isGhPages && segments.length > 0 ? '/' + segments[0] + '/' : '/';
+          window.location.replace(fallbackRoot);
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
